@@ -96,6 +96,17 @@ export default function QRCodesPage() {
     setRenaming(false)
   }
 
+  const handleToggleStatus = async (qr: QRRecord) => {
+    const newStatus = qr.status === 'active' ? 'paused' : 'active'
+    const { error } = await supabase.from('qr_codes').update({ status: newStatus }).eq('id', qr.id)
+    if (error) {
+      showToast('Failed to update status', 'error')
+    } else {
+      setQrCodes(prev => prev.map(q => q.id === qr.id ? { ...q, status: newStatus } : q))
+      showToast(`QR code ${newStatus}`)
+    }
+  }
+
   const copyToClipboard = (text: string, id: string) => {
     navigator.clipboard.writeText(text)
     setCopiedId(id)

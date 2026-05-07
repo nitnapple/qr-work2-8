@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -207,7 +208,9 @@ export default async function QRTypePage({ params }: { params: Promise<{ slug: s
 
               {/* Generator */}
               <div className="w-full lg:flex-1">
-                <QRGenerator />
+                <Suspense fallback={<div className="h-[600px] bg-white rounded-2xl border border-gray-100 shadow-soft animate-pulse flex items-center justify-center text-gray-400">Loading generator...</div>}>
+                  <QRGenerator />
+                </Suspense>
               </div>
             </div>
           </div>

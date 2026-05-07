@@ -67,10 +67,10 @@ export default function QRCard({ content, color, styleConfig, size = 160, showDo
       if (type === 'pdf') {
         const { jsPDF } = await import('jspdf')
         const { default: QRCodeStyling } = await import('qr-code-styling')
-        const hi = new QRCodeStyling({ ...style as Record<string, unknown>, width: 1024, height: 1024, data: content })
+        const hi = new QRCodeStyling({ ...(style as unknown as Record<string, unknown>), width: 1024, height: 1024, data: content })
         const blob = await hi.getRawData('png')
         if (!blob) return
-        const url = URL.createObjectURL(blob)
+        const url = URL.createObjectURL(blob as Blob)
         const img = new Image()
         img.onload = () => {
           const canvas = document.createElement('canvas')

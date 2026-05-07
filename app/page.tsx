@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -34,7 +35,9 @@ export default function HomePage() {
                 Choose a type, enter your content, and customize the style. Download instantly.
               </p>
             </div>
-            <QRGenerator />
+            <Suspense fallback={<div className="h-[600px] flex items-center justify-center text-gray-400 animate-pulse bg-white rounded-2xl border border-gray-100 shadow-soft">Loading generator...</div>}>
+              <QRGenerator />
+            </Suspense>
           </div>
         </section>
 
