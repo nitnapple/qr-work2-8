@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-plus-jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+    font-family: var(--font-plus-jakarta);
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white font-medium text-sm rounded-xl transition-all duration-150 shadow-brand active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white hover:bg-gray-50 active:bg-gray-100 text-gray-800 font-medium text-sm rounded-xl border border-gray-200 transition-all duration-150 shadow-soft active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 font-medium text-sm rounded-lg transition-all duration-150 active:scale-[0.98];
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-soft;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-150;
+  }
+
+  .label-base {
+    @apply block text-xs font-medium text-gray-500 uppercase tracking-wide mb-2;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold text-gray-900 leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-base text-gray-500 leading-relaxed;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-50 text-brand-700 text-xs font-medium rounded-full border border-brand-100;
+  }
+
+  .type-tab {
+    @apply flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition-all duration-150 cursor-pointer;
+  }
+
+  .type-tab-inactive {
+    @apply bg-white border-gray-200 text-gray-600 hover:border-brand-300 hover:text-brand-600;
+  }
+
+  .type-tab-active {
+    @apply bg-brand-600 border-brand-600 text-white shadow-brand;
+  }
+
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+  }
+}
+
+#qr-canvas-container canvas {
+  border-radius: 8px;
+}
+
+.prose-qr h2 {
+  @apply font-display text-2xl font-semibold text-gray-900 mt-8 mb-3;
+}
+.prose-qr h3 {
+  @apply font-display text-lg font-semibold text-gray-900 mt-6 mb-2;
+}
+.prose-qr p {
+  @apply text-gray-600 leading-relaxed mb-4;
+}
+.prose-qr ul {
+  @apply list-disc list-inside text-gray-600 mb-4 space-y-1;
+}
+.prose-qr a {
+  @apply text-brand-600 hover:text-brand-700 underline;
+}
